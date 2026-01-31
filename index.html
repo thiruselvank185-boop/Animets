@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>anime.to | Download</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0d0d12;color:#fff}
+header{
+  background:#000;padding:15px;text-align:center;
+  font-size:22px;color:#a98bff;border-bottom:2px solid #a98bff
+}
+.center{display:flex;justify-content:center;padding:30px}
+
+/* POSTER */
+.poster{
+  width:180px;height:260px;border-radius:10px;cursor:pointer;
+  display:flex;align-items:flex-end;padding:10px;
+  background:#2a2a35;border:1px solid #333;transition:.25s
+}
+.poster:hover{transform:scale(1.05);border-color:#a98bff}
+.jjk{background:url('jjk.jpg') center/cover no-repeat}
+.poster span{
+  background:rgba(0,0,0,.8);padding:5px 8px;
+  border-radius:5px;font-size:13px;font-weight:bold
+}
+
+/* POPUP */
+.popup{
+  position:fixed;inset:0;background:rgba(0,0,0,.9);
+  display:none;align-items:center;justify-content:center;z-index:1000
+}
+.popup-content{
+  background:#16161d;padding:25px;width:90%;max-width:420px;
+  border-radius:15px;position:relative
+}
+.popup-content h2{color:#a98bff;margin-bottom:10px}
+.close{position:absolute;top:15px;right:15px;cursor:pointer;color:#666}
+
+/* BUTTONS */
+.btn{
+  display:block;margin-top:15px;padding:15px;
+  background:#1f1f2a;color:#fff;text-decoration:none;
+  border-radius:8px;border-left:4px solid #a98bff;
+  transition:.2s
+}
+.btn:hover{background:#2a2a35;padding-left:20px}
+.tag{
+  float:right;background:#a98bff;color:#000;
+  font-size:11px;padding:3px 6px;border-radius:4px;font-weight:bold
+}
+.note{color:#888;font-size:12px;margin-top:10px}
+.error{color:#ff6b6b;font-size:13px;margin-top:8px}
+
+/* HIDE STEPS INITIALLY */
+#step2,#step3{display:none}
+</style>
+</head>
+
+<body>
+
+<header>ANIME.TO</header>
+
+<div class="center">
+  <div class="poster jjk" onclick="openPopup()">
+    <span>Jujutsu Kaisen</span>
+  </div>
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <div class="close" onclick="closePopup()">✖</div>
+
+    <!-- STEP 1 : DOWNLOAD -->
+    <div id="step1">
+      <h2>Jujutsu Kaisen</h2>
+      <p class="note">Click download to continue</p>
+
+      <a href="#" class="btn" onclick="goSeason(event)">
+        Download
+        <span class="tag">NEXT</span>
+      </a>
+    </div>
+
+    <!-- STEP 2 : SEASONS -->
+    <div id="step2">
+      <h2>Select Season</h2>
+
+      <div class="btn">
+        Season 1
+        <span class="tag">ERROR</span>
+      </div>
+      <div class="error">Currently unavailable</div>
+
+      <div class="btn">
+        Season 2
+        <span class="tag">ERROR</span>
+      </div>
+      <div class="error">Currently unavailable</div>
+
+      <a href="#" class="btn" onclick="goEpisodes(event)">
+        Season 3
+        <span class="tag">OPEN</span>
+      </a>
+    </div>
+
+    <!-- STEP 3 : EPISODES -->
+    <div id="step3">
+      <h2>Season 3 Episodes</h2>
+
+      <a class="btn" href="https://gplinks.co/15wi1" target="_blank">
+        Episode 1
+        <span class="tag">GP</span>
+      </a>
+
+      <a class="btn" href="https://gplinks.co/UQH0yDF" target="_blank">
+        Episode 2
+        <span class="tag">GP</span>
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function openPopup(){
+  document.getElementById("popup").style.display="flex";
+  document.getElementById("step1").style.display="block";
+  document.getElementById("step2").style.display="none";
+  document.getElementById("step3").style.display="none";
+}
+function closePopup(){
+  document.getElementById("popup").style.display="none";
+}
+function goSeason(e){
+  e.preventDefault();
+  document.getElementById("step1").style.display="none";
+  document.getElementById("step2").style.display="block";
+}
+function goEpisodes(e){
+  e.preventDefault();
+  document.getElementById("step2").style.display="none";
+  document.getElementById("step3").style.display="block";
+}
+window.onclick=function(e){
+  if(e.target===document.getElementById("popup")) closePopup();
+}
+</script>
+
+</body>
+</html>
